@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="MAAP uses collaborating robot arms as both manipulators and moving viewpoints. RAIL predicts per-arm roles within the control policy for collaborative manipulation.">
+  <meta name="theme-color" content="#ffffff">
+  <meta property="og:title" content="MAAP: Multi-Agent Active Perception for Collaborative Manipulation">
+  <meta property="og:description" content="Collaborating arms share wrist-camera views and learn when to manipulate and when to perceive.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://nybchen.github.io/MAAP/">
+  <link rel="canonical" href="https://nybchen.github.io/MAAP/">
+  <title>MAAP: Multi-Agent Active Perception for Collaborative Manipulation</title>
+  <link rel="icon" href="assets/favicon.png" type="image/png" sizes="64x64">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#overview">Skip to content</a>
+<header class="publication-header container">
+  <h1><span class="project-name">MAAP</span>: Multi-Agent Active Perception<br class="desktop-break"> for Collaborative Manipulation</h1>
+  <div class="authors" aria-label="Authors">
+    <span><a href="https://nybchen.github.io/" target="_blank" rel="noopener noreferrer">Bruno N.Y. Chen</a><sup>1,*</sup>,</span>
+    <span><a href="https://faceong.github.io/" target="_blank" rel="noopener noreferrer">Li Kang</a><sup>2,*</sup>,</span>
+    <span>Heng Zhou<sup>3,*</sup>,</span>
+    <span><a href="https://sparklexfantasy.github.io/" target="_blank" rel="noopener noreferrer">Xiufeng Song</a><sup>2</sup>,</span>
+    <span><a href="https://martelzhang.github.io/" target="_blank" rel="noopener noreferrer">Zhemeng Zhang</a><sup>4</sup>,</span>
+    <span>Jiahua Ma<sup>5</sup>,</span>
+    <span><a href="https://iranqin.github.io/" target="_blank" rel="noopener noreferrer">Yiran Qin</a><sup>6,†</sup></span>
+  </div>
+  <div class="affiliations">
+    <span><sup>1</sup>Carnegie Mellon University</span>
+    <span><sup>2</sup>Shanghai Jiao Tong University</span>
+    <span><sup>3</sup>University of Science and Technology of China</span>
+    <span><sup>4</sup>The University of Hong Kong</span>
+    <span><sup>5</sup>Sun Yat-sen University</span>
+    <span><sup>6</sup>The Chinese University of Hong Kong, Shenzhen</span>
+  </div>
+  <p class="author-notes"><span>* Equal contribution</span><span>† Corresponding author</span></p>
+  <div class="resource-links">
+    <button class="button" type="button" aria-disabled="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 13h8M8 17h6"/></svg>Paper</button>
+  </div>
+</header>
+<main>
+  <section class="teaser container" id="overview" aria-label="MAAP overview">
+    <figure>
+      <figcaption class="teaser-caption"><strong>TL;DR:</strong> Every arm can serve as both a <span class="manipulation">manipulator</span> and a <span class="perception">moving viewpoint</span>.</figcaption>
+      <a class="figure-link" href="assets/figures/figure1.pdf" aria-label="Enlarge Figure 1"><img src="assets/figures/figure1.webp" width="2400" height="963" fetchpriority="high" alt="Figure 1: MAAP uses the existing collaborating arms for manipulation and perception, with wrist-camera observations shared through a role-aware controller."></a>
+    </figure>
+  </section>
+  <section class="section abstract-section" id="abstract">
+    <div class="text-container">
+      <h2>Abstract</h2>
+      <p>Multi-agent manipulation naturally produces multiple task-driven viewpoints: every arm carries a wrist camera and moves through the scene while acting. Yet these observations are typically underutilized, and active perception in manipulation is still often treated as requiring a dedicated sensing agent. We introduce <strong>MAAP (Multi-Agent Active Perception)</strong>, in which every arm is <em>dual-purpose</em>: it executes manipulation actions and, through the wrist camera it carries, simultaneously serves as a moving viewpoint for the team. We pair this with <strong>RAIL (Role-Aware Imitation Learning)</strong>, a controller that predicts each arm’s current role alongside its action chunk and conditions action generation on it, representing role-dependent actions within one network. Across four simulated tasks, widening the perception regime lifts average success from 56.5% with a fixed camera to 62.5% with one active wrist view and 70.0% with all of them, while MAAP+RAIL reaches 79.2%. RAIL’s additional gain is concentrated on the three-arm Microwave task, where success rises from 47% to 82% on identical multi-wrist inputs. On a dual-arm platform, MAAP+RAIL succeeds in 14 of 20 placement trials compared with 0 of 20 for fixed-view ACT. Collaborative manipulation can thus serve as an active perception mechanism in its own right.</p>
+    </div>
+  </section>
+  <section class="section maap-section" id="maap">
+    <div class="text-container">
+      <h2>MAAP: Multi-Agent Active Perception</h2>
+      <p class="section-intro">Use the collaborating arms to both act and see.</p>
+      <div class="method-explanation">
+        <p>A fixed camera can lose sight of an object behind a robot arm, inside a container, or beneath a shelf. In MAAP, each arm carries a wrist camera, and the policy receives <strong>all of the team’s wrist views</strong>. As the arms move, their cameras provide complementary observations: a target hidden from one view may become visible from another.</p>
+        <p>Each arm can manipulate an object or move to obtain a useful view for a teammate. These responsibilities can change during an episode. For example, opening a microwave makes its interior visible, shifting the useful viewpoint from the door handle to the object inside. <strong>Every wrist camera continues to contribute observations, regardless of the arm’s current role.</strong></p>
+      </div>
+    </div>
+  </section>
+  <section class="section container" id="simulation">
+    <h2>Simulation Demonstrations</h2>
+    <p class="section-intro">The policy uses all wrist-camera viewpoints. Arms that are not currently manipulating an object actively move to observe the scene and provide useful views for the team.</p>
+    <div class="demo-grid">
+      <figure class="demo"><h3>Stack Cube</h3><video controls muted playsinline loop preload="none" poster="assets/videos/stack.jpg" width="1920" height="1080" aria-label="Stack Cube simulation demonstration"><source src="assets/videos/stack.mp4" type="video/mp4"><a href="assets/videos/stack.mp4">Download Stack Cube demo</a></video></figure>
+      <figure class="demo"><h3>Pick from Pot</h3><video controls muted playsinline loop preload="none" poster="assets/videos/pot.jpg" width="1920" height="1080" aria-label="Pick from Pot simulation demonstration"><source src="assets/videos/pot.mp4" type="video/mp4"><a href="assets/videos/pot.mp4">Download Pick from Pot demo</a></video></figure>
+      <figure class="demo"><h3>Pick from Microwave</h3><video controls muted playsinline loop preload="none" poster="assets/videos/microwave.jpg" width="1920" height="1080" aria-label="Pick from Microwave simulation demonstration"><source src="assets/videos/microwave.mp4" type="video/mp4"><a href="assets/videos/microwave.mp4">Download Pick from Microwave demo</a></video></figure>
+      <figure class="demo"><h3>Place on Cart</h3><video controls muted playsinline loop preload="none" poster="assets/videos/cart.jpg" width="1920" height="1080" aria-label="Place on Cart simulation demonstration"><source src="assets/videos/cart.mp4" type="video/mp4"><a href="assets/videos/cart.mp4">Download Place on Cart demo</a></video></figure>
+    </div>
+  </section>
+  <section class="section container" id="method">
+    <h2>RAIL: Role-Aware Imitation Learning</h2>
+    <p class="section-intro">Learn when each arm should manipulate and when it should seek a view.</p>
+    <p class="rail-explanation">RAIL implements this coordination within an imitation-learning policy. From the shared observations, it predicts each arm’s manipulation or perception role <strong>at every step of an action chunk</strong>, then uses those predictions to condition the actions. The role assignments are updated when the policy replans from new observations.</p>
+    <figure>
+      <a class="figure-link" href="assets/figures/figure2.pdf" aria-label="Enlarge the RAIL architecture"><img src="assets/figures/figure2.webp" width="2400" height="525" loading="lazy" alt="RAIL architecture: a shared transformer encodes wrist images and state. A role decoder conditions the action decoder through FiLM and gates manipulation and perception heads."></a>
+      <figcaption>All wrist images and proprioception enter a shared transformer. Per-arm role predictions condition action generation through FiLM and weight the role-specific action heads. Role annotations supervise training; none are supplied at inference.</figcaption>
+    </figure>
+    <div class="method-steps">
+      <div><span class="step-number">01</span><h3>Share observations</h3><p>Combine the team’s wrist views while keeping every arm available to act.</p></div>
+      <div><span class="step-number">02</span><h3>Infer each arm’s role</h3><p>Predict manipulation and perception roles for every step of the action chunk.</p></div>
+      <div><span class="step-number">03</span><h3>Condition the action</h3><p>Use the predicted roles to modulate features and mix role-specific actions.</p></div>
+    </div>
+  </section>
+  <section class="section tinted" id="demos">
+    <div class="container">
+      <h2>RAIL Real-World Rollout</h2>
+      <p class="rollout-description">The role labels shown during inference are predicted by the model and change as the task progresses.</p>
+      <figure class="video-figure">
+        <video controls playsinline muted loop preload="none" poster="assets/videos/real-robot.jpg" width="1920" height="832" aria-label="Real-robot MAAP and RAIL rollout with wrist views and inferred roles"><source src="assets/videos/real-robot.mp4" type="video/mp4">Your browser does not support embedded video. <a href="assets/videos/real-robot.mp4">Download the real-robot demo.</a></video>
+      </figure>
+    </div>
+  </section>
+  <section class="section tinted" id="results">
+    <div class="text-container wide">
+      <h2>Experimental Results</h2>
+      <p class="section-intro">Success rates (%) in simulation and on a dual-arm robot.</p>
+      <div class="table-scroll" role="region" aria-label="Simulation and real-robot success rates" tabindex="0"><table>
+        <thead><tr><th scope="col">Task</th><th scope="col">Fixed view<br><span>GV</span></th><th scope="col">Single wrist active perception<br><span>SAV</span></th><th scope="col">All wrists<br><span>MAAP</span></th><th scope="col" class="ours">All wrists + roles<br><span>MAAP+RAIL</span></th></tr></thead>
+        <tbody>
+          <tr class="table-group"><th colspan="5" scope="rowgroup">Real Robot</th></tr>
+          <tr><th scope="row">Place Blocked Cube</th><td>0</td><td aria-label="Not evaluated">—</td><td aria-label="Not evaluated">—</td><td class="ours"><strong>70</strong></td></tr>
+        </tbody>
+        <tbody>
+          <tr class="table-group"><th colspan="5" scope="rowgroup">Simulation</th></tr>
+          <tr><th scope="row">Stack Cube</th><td>8</td><td><strong>37</strong></td><td>34</td><td class="ours">35</td></tr>
+          <tr><th scope="row">Pick from Pot</th><td>86</td><td>99</td><td>99</td><td class="ours"><strong>100</strong></td></tr>
+          <tr><th scope="row">Pick from Microwave</th><td>32</td><td>14</td><td>47</td><td class="ours"><strong>82</strong></td></tr>
+          <tr><th scope="row">Place on Cart</th><td><strong>100</strong></td><td><strong>100</strong></td><td><strong>100</strong></td><td class="ours"><strong>100</strong></td></tr>
+        </tbody>
+        <tfoot><tr><th scope="row">Simulation Average</th><td>56.5</td><td>62.5</td><td>70.0</td><td class="ours"><strong>79.2</strong></td></tr></tfoot>
+      </table></div>
+      <p class="small-note">Simulation: 100 episodes per configuration, one training run; MAAP and MAAP+RAIL use the same wrist views. Real robot: 20 trials per condition; fixed-view ACT and MAAP+RAIL differ in both visual input and controller. — denotes not evaluated. Simulation Average is the unweighted mean over the four simulation tasks. Bold indicates the highest value in each row.</p>
+    </div>
+  </section>
+</main>
+<dialog class="media-lightbox" id="media-lightbox" aria-label="Enlarged media viewer">
+  <button class="lightbox-close" type="button" aria-label="Close enlarged view" autofocus>×</button>
+  <div class="lightbox-content"></div>
+</dialog>
+</body>
+</html>
