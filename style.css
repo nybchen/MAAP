@@ -39,3 +39,5 @@ button.button{border:0;font-family:inherit}button.button[aria-disabled="true"]{c
 
 #simulation,#demos{padding-top:24px}
 @media(max-width:700px){#simulation,#demos{padding-top:18px}}
+
+.button .arxiv-icon{width:18px;height:18px;flex-shrink:0;filter:invert(1)}
